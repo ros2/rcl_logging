@@ -2,6 +2,11 @@
 Changelog for package rcl_logging_spdlog
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+3.5.2 (2026-12-04)
+------------------
+* Remove custom ament_cppcheck usage. (`#151 <https://github.com/ros2/rcl_logging//issues/151>`_)
+* Contributors: Chris Lalancette
+
 3.5.1 (2026-10-23)
 ------------------
 * test droping vendor (`#148 <https://github.com/ros2/rcl_logging//issues/148>`_)
