@@ -17,6 +17,7 @@
 #include <cstddef>
 #include <cstdlib>
 #include <exception>
+#include <filesystem>
 #include <memory>
 #include <mutex>
 #include <new>
@@ -70,7 +71,7 @@ attempt_to_load_one_logging_library(const std::string & library)
   }
 
   try {
-    ret = std::make_shared<rcpputils::SharedLibrary>(library_name);
+    ret = std::make_shared<rcpputils::SharedLibrary>(std::filesystem::path{library_name});
     RCUTILS_LOG_DEBUG_NAMED(
       "rcl_logging_implementation",
       "Successfully loaded library: %s", library_name.c_str());
