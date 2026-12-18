@@ -81,6 +81,30 @@ if(BUILD_TESTING)
       rcpputils::rcpputils
       rcutils::rcutils)
   endif()
+
+  if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    # A logging implementation that ends the process with an error if an exit handler unloads it.
+    add_library(fake_logging_implementation SHARED test/fake_logging_implementation.c)
+    target_link_libraries(fake_logging_implementation PRIVATE
+      ament_cmake_ros_core::ament_ros_defaults
+      rcl_logging_interface::rcl_logging_interface
+      rcutils::rcutils)
+
+    # The test loads rcl_logging_implementation at runtime, so it does not link it.
+    ament_add_gtest(test_unload_at_exit test/test_unload_at_exit.cpp
+      APPEND_LIBRARY_DIRS "${CMAKE_CURRENT_BINARY_DIR}"
+      ENV RCL_LOGGING_IMPLEMENTATION=fake_logging_implementation)
+    if(TARGET test_unload_at_exit)
+      add_dependencies(test_unload_at_exit ${PROJECT_NAME} fake_logging_implementation)
+      target_compile_definitions(test_unload_at_exit PRIVATE
+        "RCL_LOGGING_IMPLEMENTATION_LIBRARY=\"$<TARGET_FILE:${PROJECT_NAME}>\"")
+      target_link_libraries(test_unload_at_exit
+        ament_cmake_ros_core::ament_ros_defaults
+        rcl_logging_interface::rcl_logging_interface
+        rcutils::rcutils
+        ${CMAKE_DL_LIBS})
+    endif()
+  endif()
 endif()
 
 ament_package()

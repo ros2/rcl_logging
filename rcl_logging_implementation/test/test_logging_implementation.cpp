@@ -70,8 +70,8 @@ public:
 
   void TearDown() override
   {
-    // Force unload the logging library to allow tests to load different implementations
-    force_unload_logging_library();
+    // Unload the logging library to allow tests to load different implementations
+    unload_logging_library();
 
     // Clean up any leftover error state
     if (rcutils_error_is_set()) {
